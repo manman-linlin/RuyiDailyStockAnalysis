@@ -7,6 +7,7 @@ import { useAgentChatStore } from '../../stores/agentChatStore';
 import { useUiLanguage } from '../../contexts/UiLanguageContext';
 import type { UiTextKey } from '../../i18n/uiText';
 import { cn } from '../../utils/cn';
+import { BrandMark } from '../brand/BrandMark';
 import { ConfirmDialog } from '../common/ConfirmDialog';
 import { StatusDot } from '../common/StatusDot';
 import { UiLanguageToggle } from '../i18n/UiLanguageToggle';
@@ -96,21 +97,15 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({ collapsed = false, onNav
       <div
         className={cn(
           'flex items-center',
-          isRail ? 'mb-5 justify-center gap-2 pt-1' : 'mb-4 gap-2 px-1',
+          isRail ? 'mb-5 justify-center pt-1' : 'mb-4 px-1',
           collapsed || isRail ? 'justify-center' : ''
         )}
       >
-        <div
-          className={cn(
-            'flex items-center justify-center bg-primary-gradient text-[hsl(var(--primary-foreground))] shadow-[0_12px_28px_var(--nav-brand-shadow)]',
-            isRail ? 'h-9 w-9 rounded-[1rem]' : 'h-10 w-10 rounded-2xl'
-          )}
-        >
-          <BarChart3 className={cn(isRail ? 'h-[19px] w-[19px]' : 'h-5 w-5')} />
-        </div>
-        {!collapsed ? (
-          <p className={cn('min-w-0 truncate font-semibold text-foreground', isRail ? 'text-[0.95rem] leading-none' : 'text-sm')}>DSA</p>
-        ) : null}
+        {collapsed || isRail ? (
+          <BrandMark variant="icon-only" size={isRail ? 'sm' : 'md'} />
+        ) : (
+          <BrandMark variant="full" size="md" />
+        )}
       </div>
 
       <nav className={cn('flex flex-col gap-1.5', isRail ? '' : 'flex-1')} aria-label={t('layout.mainNav')}>

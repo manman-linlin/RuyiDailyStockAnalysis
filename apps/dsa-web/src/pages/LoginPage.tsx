@@ -1,8 +1,9 @@
 import type React from 'react';
 import { useState, useEffect } from 'react';
 import { motion, useMotionValue, useTransform, useSpring } from "motion/react";
-import { Lock, Loader2, Cpu, TrendingUp, Network, ShieldCheck } from "lucide-react";
+import { Lock, Loader2, Cpu, TrendingUp, ShieldCheck } from "lucide-react";
 import { Button, Input, ParticleBackground } from '../components/common';
+import { BrandMark } from '../components/brand/BrandMark';
 import { UiLanguageToggle } from '../components/i18n/UiLanguageToggle';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import type { ParsedApiError } from '../api/error';
@@ -106,39 +107,32 @@ const LoginPage: React.FC = () => {
           transition={{ duration: 0.5, ease: "easeOut" }}
           className="flex flex-col items-center justify-center mb-10 relative"
         >
-          {/* Immersive Full-Height Background Logo */}
+          {/* Brand Logo */}
           <motion.div
             style={{
-              x: useTransform(smoothX, [-0.5, 0.5], [-8, 8]),
-              y: useTransform(smoothY, [-0.5, 0.5], [-8, 8]),
-              rotate: useTransform(smoothX, [-0.5, 0.5], [-0.5, 0.5]),
+              x: useTransform(smoothX, [-0.5, 0.5], [-6, 6]),
+              y: useTransform(smoothY, [-0.5, 0.5], [-6, 6]),
             }}
-            className="pointer-events-none absolute -top-[20vh] -z-10 opacity-80"
+            className="pointer-events-none absolute -top-[12vh] -z-10 opacity-40"
           >
-            <div className="relative flex h-[120vh] w-[120vh] items-center justify-center rounded-full border border-[var(--login-accent-soft)] bg-gradient-to-br from-[var(--login-accent-soft)] to-[hsl(214_100%_20%_/_0.18)] shadow-[inset_0_0_200px_var(--login-accent-glow)] blur-[4px]">
-              <Cpu className="h-[70vh] w-[70vh] text-[hsl(200_80%_22%_/_0.4)] brightness-50" />
-              <TrendingUp className="absolute h-[25vh] w-[25vh] translate-x-[15vh] translate-y-[15vh] text-emerald-900/30 brightness-50" />
+            <div className="relative flex h-[80vh] w-[80vh] items-center justify-center rounded-full border border-[var(--login-accent-soft)] bg-gradient-to-br from-[var(--login-accent-soft)] to-[hsl(214_100%_20%_/_0.12)] shadow-[inset_0_0_150px_var(--login-accent-glow)] blur-[3px]">
+              <Cpu className="h-[45vh] w-[45vh] text-[hsl(200_80%_22%_/_0.35)] brightness-50" />
+              <TrendingUp className="absolute h-[16vh] w-[16vh] translate-x-[12vh] translate-y-[12vh] text-emerald-900/25 brightness-50" />
             </div>
           </motion.div>
 
-          <div className="mt-8 flex flex-col items-center">
-            <h2 className="text-4xl font-extrabold tracking-tighter text-[var(--login-text-primary)] sm:text-6xl">
-              <span className="bg-gradient-to-r from-[var(--login-text-primary)] via-[var(--login-text-primary)] to-[var(--login-text-secondary)] bg-clip-text text-transparent">DAILY </span>
-              <span className="bg-gradient-to-r from-[var(--login-brand-start)] to-[var(--login-brand-end)] bg-clip-text text-transparent drop-shadow-[0_0_20px_var(--login-accent-glow)]">STOCK</span>
-            </h2>
-            <h3 className="mt-1 text-xl font-bold uppercase tracking-[0.5em] text-[var(--login-text-muted)]">
-              Analysis Engine
-            </h3>
+          <div className="mt-8">
+            <BrandMark variant="full-vertical" size="xl" forceDark />
           </div>
 
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
             className="mt-6 flex items-center gap-2 rounded-full border border-[var(--login-accent-border)] bg-[var(--login-accent-soft)] px-3 py-1 text-[10px] font-medium text-[var(--login-accent-text)] backdrop-blur-sm"
           >
-            <Network className="h-3 w-3" />
-            <span>V3.X QUANTITATIVE SYSTEM</span>
+            <TrendingUp className="h-3 w-3" />
+            <span>AI QUANTITATIVE SYSTEM</span>
           </motion.div>
         </motion.div>
 

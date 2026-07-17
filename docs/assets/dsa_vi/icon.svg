@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="frameGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F0A030"/>
+      <stop offset="100%" stop-color="#D4881A"/>
+    </linearGradient>
+    <linearGradient id="candleGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="ruyiGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F5C842"/>
+      <stop offset="100%" stop-color="#E0A020"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded hexagon frame -->
+  <rect x="8" y="8" width="112" height="112" rx="28" ry="28"
+        fill="#0F172A" stroke="url(#frameGrad)" stroke-width="3.5"/>
+
+  <!-- Inner subtle glow -->
+  <rect x="14" y="14" width="100" height="100" rx="24" ry="24"
+        fill="none" stroke="#F0A030" stroke-width="0.5" opacity="0.3"/>
+
+  <!-- Ruyi scepter head (云头) — stylized S-curve at top -->
+  <path d="M46 40 C46 28, 56 22, 64 30 C72 22, 82 28, 82 40
+           C82 50, 72 54, 64 48 C56 54, 46 50, 46 40Z"
+        fill="url(#ruyiGrad)" opacity="0.95"/>
+
+  <!-- Ruyi center line (handle) — becomes candlestick body -->
+  <rect x="60" y="46" width="8" height="30" rx="2"
+        fill="url(#candleGrad)"/>
+
+  <!-- Candlestick wick (upper shadow) -->
+  <line x1="64" y1="42" x2="64" y2="46" stroke="#F0A030" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Candlestick wick (lower shadow) -->
+  <line x1="64" y1="76" x2="64" y2="84" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Rising arrow tip at bottom -->
+  <path d="M56 82 L64 90 L72 82" stroke="url(#candleGrad)" stroke-width="3"
+        stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- Data node dots (AI/quant element) -->
+  <circle cx="42" cy="56" r="2.5" fill="#F5C842" opacity="0.8"/>
+  <circle cx="86" cy="64" r="2" fill="#F5C842" opacity="0.6"/>
+  <circle cx="40" cy="72" r="1.8" fill="#F5C842" opacity="0.5"/>
+  <circle cx="88" cy="50" r="2" fill="#F5C842" opacity="0.7"/>
+
+  <!-- Connecting data lines -->
+  <line x1="42" y1="56" x2="60" y2="56" stroke="#F5C842" stroke-width="0.8" opacity="0.3"/>
+  <line x1="68" y1="64" x2="86" y2="64" stroke="#F5C842" stroke-width="0.8" opacity="0.3"/>
+</svg>
