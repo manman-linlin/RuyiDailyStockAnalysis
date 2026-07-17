@@ -1,6 +1,10 @@
 # 📈 如意金股（RuyiDailyStockAnalysis）
 
-> AI 驱动的 A股 / 港股 / 美股智能股票分析系统 —— 输入自选股，每天自动出决策报告。作者：**张大鹏**。
+[![GitHub stars](https://img.shields.io/github/stars/manman-linlin/RuyiDailyStockAnalysis?style=social)](https://github.com/manman-linlin/RuyiDailyStockAnalysis)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
+
+> AI 驱动的 A股 / 港股 / 美股智能股票分析系统 —— 输入自选股，每天自动出决策报告。
 
 <p align="center">
   <img src="docs/assets/homepage-dashboard.png" alt="Web 工作台首页" width="720">
@@ -82,7 +86,7 @@ RuyiDailyStockAnalysis/
 
 ## License
 
-[MIT](LICENSE) © 2026 张大鹏
+[MIT](LICENSE)
 
 ---
 
