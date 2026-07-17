@@ -1,0 +1,40 @@
+# 环境变量文件
+.env
+.env.*
+*.env.local
+
+# key 文件
+/key.txt
+/../key.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+
+# Node
+node_modules/
+
+# Build output
+static/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Logs
+logs/
+*.log
+.claude/logs/
+
+# Cache
+data/cache/
+.claude/reviews/
+
+# Checkpoint
+*.checkpoint.csv
